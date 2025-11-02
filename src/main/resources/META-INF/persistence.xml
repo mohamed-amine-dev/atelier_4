@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+    <!-- Use container-managed JTA datasource when deploying to an application server (WildFly/Payara/TomEE).
+         ExampleDS is the default H2 datasource in WildFly. For local standalone tests you can keep a
+         different RESOURCE_LOCAL configuration. -->
+    <persistence-unit name="default" transaction-type="JTA">
+        <jta-data-source>java:jboss/datasources/ExampleDS</jta-data-source>
+        <class>ma.fstt.atelier4.Person</class>
+        <properties>
+            <!-- Let the server datasource provide connection details. Keep some Hibernate props for schema auto-update during development. -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
